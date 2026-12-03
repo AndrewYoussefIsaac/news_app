@@ -6,8 +6,7 @@ import 'package:news_app/core/utilities/app_fonts.dart';
 import 'package:news_app/modules/main_layout/view/widgets/categories_card.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, required this.onTap});
-  final void Function(CategoryModel) onTap ;
+  const HomeScreen({ super.key, });
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -30,7 +29,6 @@ class HomeScreen extends StatelessWidget {
                 itemBuilder:(context, index) => CategoriesCard(
                   categoryModel: CategoryModel.categories[index],
                   isRight: index%2 == 0 ,
-                  onTap: onTap ,
                 ) , 
                 separatorBuilder:(context, index) => SizedBox( height: 16.h , ) , 
                 itemCount: CategoryModel.categories.length ,
