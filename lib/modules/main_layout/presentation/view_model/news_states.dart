@@ -1,6 +1,6 @@
 import 'package:news_app/core/models/category_model.dart';
-import 'package:news_app/modules/main_layout/model/models/articles.dart';
-import 'package:news_app/modules/main_layout/model/models/source_model.dart';
+import 'package:news_app/modules/main_layout/data/models/articles.dart';
+import 'package:news_app/modules/main_layout/data/models/source_model.dart';
 
 enum States { initial, loading , success, fail }
 

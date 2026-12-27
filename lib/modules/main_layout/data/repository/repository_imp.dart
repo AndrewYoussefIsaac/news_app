@@ -1,18 +1,17 @@
 import 'package:dio/dio.dart';
-import 'package:news_app/core/network/dio_service.dart';
-import 'package:news_app/modules/main_layout/model/models/articles.dart';
-import 'package:news_app/modules/main_layout/model/models/source_model.dart';
+import 'package:news_app/modules/main_layout/data/data_sources/remote_data_source.dart';
+import 'package:news_app/modules/main_layout/data/models/articles.dart';
+import 'package:news_app/modules/main_layout/data/models/source_model.dart';
+import 'package:news_app/modules/main_layout/data/repository/repository.dart';
 
-class ApiService {
-  
-  static Future<List<Article>> getNews ( String source ) async {
+class RepositoryImp extends Repository {
+
+  RemoteDataSource remoteDataSourceImp = RemoteDataSourceImp() ;
+
+  @override
+  Future<List<Article>> getNews(String source) async {
     try {
-      var response = await DioService.dio.get(
-        "everything" ,  // endpoint
-        queryParameters: {  // querys 
-          "sources" : source
-        }
-      ) ;
+      var response = await remoteDataSourceImp.getNews(source) ;
       if ( response.statusCode == 200 ) {  // successful connection
         NewsResponse newsResponse =  NewsResponse.fromJson( response.data ) ; // convert received JSON data to our model
         return newsResponse.articles ;
@@ -27,14 +26,10 @@ class ApiService {
     }
   }
 
-  static Future<List<Source>> getSources ( String category ) async {
+  @override
+  Future<List<Source>> getSources(String category) async {
     try {
-      var response = await DioService.dio.get(
-        "top-headlines/sources" ,  // endpoint
-        queryParameters: {  // querys 
-          "category" : category ,
-        }
-      ) ;
+      var response = await remoteDataSourceImp.getSources(category) ;
       if ( response.statusCode == 200 ) {  // successful connection
         SourceResponse sourceResponse =  SourceResponse.fromJson( response.data ) ; // convert received JSON data to our model
         return sourceResponse.sources ;
@@ -47,6 +42,7 @@ class ApiService {
     } catch (e) {
       rethrow ;
     }
-  }
 
+  }
+  
 }

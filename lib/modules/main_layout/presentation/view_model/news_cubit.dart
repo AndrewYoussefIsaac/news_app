@@ -1,10 +1,13 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/core/models/category_model.dart';
-import 'package:news_app/modules/main_layout/model/services/api_service.dart';
-import 'package:news_app/modules/main_layout/view_model/news_states.dart';
+import 'package:news_app/modules/main_layout/data/repository/repository.dart';
+import 'package:news_app/modules/main_layout/data/repository/repository_imp.dart';
+import 'package:news_app/modules/main_layout/presentation/view_model/news_states.dart';
 
 class NewsCubit extends Cubit<NewsState> {
   NewsCubit() : super( const NewsState() );
+
+  Repository repository = RepositoryImp() ;
 
   void goHome() {
     emit( const NewsState() );
@@ -23,7 +26,7 @@ class NewsCubit extends Cubit<NewsState> {
 
   Future<void> getSources() async {
     try {
-      final sources = await ApiService.getSources(state.selectedCategory!.id);
+      final sources = await repository.getSources(state.selectedCategory!.id);
       if (sources.isNotEmpty) {
         emit(
           state.copyWith(
@@ -62,7 +65,7 @@ class NewsCubit extends Cubit<NewsState> {
     try {
       final sourceId = state.selectedSource ;
       emit( state.copyWith( newsState: States.loading ) );
-      final news = await ApiService.getNews(state.selectedSource!);
+      final news = await repository.getNews(state.selectedSource!);
       if ( isClosed || state.selectedSource != sourceId ) {
         return ;
       }
