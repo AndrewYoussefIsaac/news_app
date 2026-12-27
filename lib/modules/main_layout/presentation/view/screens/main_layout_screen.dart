@@ -7,11 +7,11 @@ import 'package:news_app/core/providers/theme_provider.dart';
 import 'package:news_app/core/utilities/app_colors.dart';
 import 'package:news_app/core/utilities/app_fonts.dart';
 import 'package:news_app/core/utilities/app_images.dart';
-import 'package:news_app/modules/main_layout/view/screens/article_screen.dart';
-import 'package:news_app/modules/main_layout/view/screens/home_screen.dart';
-import 'package:news_app/modules/main_layout/view/widgets/custom_drawer.dart';
-import 'package:news_app/modules/main_layout/view_model/news_cubit.dart';
-import 'package:news_app/modules/main_layout/view_model/news_states.dart';
+import 'package:news_app/modules/main_layout/presentation/view/screens/article_screen.dart';
+import 'package:news_app/modules/main_layout/presentation/view/screens/home_screen.dart';
+import 'package:news_app/modules/main_layout/presentation/view/widgets/custom_drawer.dart';
+import 'package:news_app/modules/main_layout/presentation/view_model/news_cubit.dart';
+import 'package:news_app/modules/main_layout/presentation/view_model/news_states.dart';
 import 'package:provider/provider.dart';
 
 class MainLayoutScreen extends StatelessWidget {
